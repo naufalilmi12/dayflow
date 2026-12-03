@@ -1,0 +1,226 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #071426;
+    color: #F8FAFC;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes dayflow-pulse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.92;
+  }
+  50% {
+    transform: translate3d(2px, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes df-float-particle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.22;
+  }
+  50% {
+    transform: translate3d(10px, -22px, 0) scale(1.15);
+    opacity: 0.55;
+  }
+}
+
+@keyframes df-ambient-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.06);
+  }
+}
+
+@keyframes df-wave-glide {
+  0%, 100% {
+    transform: translate3d(-2%, 0, 0);
+  }
+  50% {
+    transform: translate3d(2%, -8px, 0);
+  }
+}
+
+@keyframes df-dash-flow {
+  0% {
+    stroke-dashoffset: 240;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-dayflow-wave {
+  animation: dayflow-pulse 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-df-particle {
+  animation: df-float-particle var(--dur, 9s) ease-in-out var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-df-ambient {
+  animation: df-ambient-drift 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-df-wave {
+  animation: df-wave-glide 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-df-dash {
+  stroke-dasharray: 48 192;
+  animation: df-dash-flow 5.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------------- DAYFLOW THEME, ACCENT & DENSITY SYSTEM ---------------- */
+.df-workspace-shell {
+  --df-accent: #2563eb;
+  --df-accent-hover: #1d4ed8;
+  --df-accent-soft: #38bdf8;
+}
+
+.df-workspace-shell[data-df-accent='cyan'] {
+  --df-accent: #0284c7;
+  --df-accent-hover: #0369a1;
+  --df-accent-soft: #38bdf8;
+}
+
+.df-workspace-shell[data-df-accent='indigo'] {
+  --df-accent: #4f46e5;
+  --df-accent-hover: #4338ca;
+  --df-accent-soft: #818cf8;
+}
+
+.df-workspace-shell[data-df-accent='emerald'] {
+  --df-accent: #059669;
+  --df-accent-hover: #047857;
+  --df-accent-soft: #34d399;
+}
+
+.df-workspace-shell[data-df-accent]:not([data-df-accent='electric']) .bg-\[\#2563EB\] {
+  background-color: var(--df-accent);
+}
+
+.df-workspace-shell[data-df-accent]:not([data-df-accent='electric']) .hover\:bg-\[\#1D4ED8\]:hover {
+  background-color: var(--df-accent-hover);
+}
+
+.df-workspace-shell[data-df-accent]:not([data-df-accent='electric']) .text-\[\#38BDF8\] {
+  color: var(--df-accent-soft);
+}
+
+/* Light theme surface & contrast adaptation (preserving dark Brand Kit showcase cards) */
+.df-workspace-shell[data-df-theme='light'] {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+.df-workspace-shell[data-df-theme='light'] .bg-\[\#071426\],
+.df-workspace-shell[data-df-theme='light'] .bg-\[\#071426\]\/95,
+.df-workspace-shell[data-df-theme='light'] .bg-\[\#071426\]\/90,
+.df-workspace-shell[data-df-theme='light'] .bg-\[\#071426\]\/80 {
+  background-color: #f8fafc;
+}
+
+.df-workspace-shell[data-df-theme='light'] .bg-\[\#0D1B30\],
+.df-workspace-shell[data-df-theme='light'] .bg-\[\#0D1B30\]\/95,
+.df-workspace-shell[data-df-theme='light'] .bg-\[\#0D1B30\]\/90,
+.df-workspace-shell[data-df-theme='light'] .bg-\[\#0D1B30\]\/60 {
+  background-color: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.df-workspace-shell[data-df-theme='light'] .text-\[\#F8FAFC\] {
+  color: #0f172a;
+}
+
+.df-workspace-shell[data-df-theme='light'] .text-\[\#E2E8F0\],
+.df-workspace-shell[data-df-theme='light'] .text-\[\#CBD5E1\] {
+  color: #334155;
+}
+
+.df-workspace-shell[data-df-theme='light'] .text-\[\#94A3B8\] {
+  color: #475569;
+}
+
+.df-workspace-shell[data-df-theme='light'] .text-\[\#38BDF8\] {
+  color: #0284c7;
+}
+
+.df-workspace-shell[data-df-theme='light'] .bg-\[\#2563EB\],
+.df-workspace-shell[data-df-theme='light'] .bg-red-600,
+.df-workspace-shell[data-df-theme='light'] .bg-emerald-600 {
+  color: #ffffff;
+}
+
+.df-workspace-shell[data-df-theme='light'] .bg-\[\#2563EB\] *,
+.df-workspace-shell[data-df-theme='light'] .bg-red-600 * {
+  color: #ffffff;
+}
+
+.df-workspace-shell[data-df-theme='light'] .border-white\/10,
+.df-workspace-shell[data-df-theme='light'] .border-white\/15,
+.df-workspace-shell[data-df-theme='light'] .border-white\/5,
+.df-workspace-shell[data-df-theme='light'] .divide-white\/10 > :not(:last-child) {
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+.df-workspace-shell[data-df-theme='light'] .hover\:bg-white\/5:hover,
+.df-workspace-shell[data-df-theme='light'] .hover\:bg-white\/\[0\.02\]:hover,
+.df-workspace-shell[data-df-theme='light'] .hover\:bg-white\/\[0\.03\]:hover {
+  background-color: rgba(15, 23, 42, 0.045);
+}
+
+.df-workspace-shell[data-df-theme='light'] .hover\:text-\[\#F8FAFC\]:hover {
+  color: #0f172a;
+}
+
+.df-workspace-shell[data-df-theme='light'] .bg-white\/10,
+.df-workspace-shell[data-df-theme='light'] .bg-white\/5 {
+  background-color: rgba(15, 23, 42, 0.07);
+}
+
+/* Compact Layout Density */
+.df-workspace-shell[data-df-density='compact'] .df-main-container {
+  padding-top: 1rem;
+  padding-bottom: 1.25rem;
+}
+
+.df-workspace-shell[data-df-density='compact'] .df-main-container > * + * {
+  margin-top: 1rem;
+}
+

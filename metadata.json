@@ -1,0 +1,6 @@
+{
+  "name": "DAYFLOW — Brand Identity & Logo System",
+  "description": "Original brand identity, scalable SVG logo system, and interactive UI placements for the DAYFLOW personal productivity application.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

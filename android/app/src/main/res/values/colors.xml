@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="dayflow_primary_navy">#071426</color>
+    <color name="dayflow_secondary_navy">#0D1B30</color>
+    <color name="dayflow_electric_blue">#2563EB</color>
+    <color name="dayflow_cyan">#38BDF8</color>
+    <color name="dayflow_white">#F8FAFC</color>
+</resources>

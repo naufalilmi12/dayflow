@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="df-fav-flow" x1="6" y1="27" x2="27" y2="17" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="7.5" fill="#071426"/>
+  <path
+    d="M7 19.6V7.5A1.5 1.5 0 0 1 8.5 6H15.5A10 10 0 0 1 25.25 13.65A2.25 2.25 0 0 1 20.9 14.8A5.5 5.5 0 0 0 15.5 10.5H11.5V17.4C10 18.2 8.5 18.9 7 19.6Z"
+    fill="#F8FAFC"
+  />
+  <path
+    d="M7 22.8C8.6 22.1 10.1 21.3 11.5 20.5V21.5H15.5A5.5 5.5 0 0 0 20.68 18.02A2.25 2.25 0 0 1 24.92 19.55A10 10 0 0 1 15.5 26H8.5A1.5 1.5 0 0 1 7 24.5V22.8Z"
+    fill="url(#df-fav-flow)"
+  />
+</svg>
